@@ -1,0 +1,44 @@
+{
+  "password": "Pass@123",
+  "customer": {
+    "first_name": "Duyen",
+    "last_name": "Doan",
+    "street": "1 Pho Hue",
+    "city": "Ha Noi",
+    "state": "HN",
+    "zip_code": "100000",
+    "phone": "0900000000",
+    "ssn": "123456"
+  },
+  "invalid_login": [
+    {"case_name": "sai_password", "username": "{existing}", "password": "wrong_pass", "error": "The username and password could not be verified."},
+    {"case_name": "user_khong_ton_tai", "username": "khong_ton_tai_xyz", "password": "Pass@123", "error": "The username and password could not be verified."},
+    {"case_name": "de_trong_ca_hai", "username": "", "password": "", "error": "Please enter a username and password."}
+  ],
+  "register_required_fields": [
+    {"case_name": "thieu_first_name", "field": "customer.firstName", "error": "First name is required."},
+    {"case_name": "thieu_last_name", "field": "customer.lastName", "error": "Last name is required."},
+    {"case_name": "thieu_address", "field": "customer.address.street", "error": "Address is required."},
+    {"case_name": "thieu_city", "field": "customer.address.city", "error": "City is required."},
+    {"case_name": "thieu_state", "field": "customer.address.state", "error": "State is required."},
+    {"case_name": "thieu_zip_code", "field": "customer.address.zipCode", "error": "Zip Code is required."},
+    {"case_name": "thieu_ssn", "field": "customer.ssn", "error": "Social Security Number is required."},
+    {"case_name": "thieu_username", "field": "customer.username", "error": "Username is required."},
+    {"case_name": "thieu_password", "field": "customer.password", "error": "Password is required."}
+  ],
+  "transfer_amounts": [10, 25.5, 100],
+  "loan_cases": [
+    {"case_name": "vay_nho_duoc_duyet", "amount": 1000, "down_payment": 200, "status": "Approved"},
+    {"case_name": "vay_vuot_kha_nang_bi_tu_choi", "amount": 9000000, "down_payment": 1, "status": "Denied"}
+  ],
+  "bill_payee": {
+    "name": "EVN Ha Noi",
+    "street": "1 Dinh Tien Hoang",
+    "city": "Ha Noi",
+    "state": "HN",
+    "zip_code": "100000",
+    "phone": "0911111111",
+    "account": "12345",
+    "amount": 50
+  }
+}

@@ -37,7 +37,7 @@ Tổng cộng **43 test case** (42 pass, 1 xfail do lỗi nghiệp vụ phát hi
 ```
 .
 ├── .github/workflows/playwright.yml   # Pipeline CI/CD
-├── Jenkinsfile                        # Pipeline Jenkins (chưa chạy trên server thật)
+├── Jenkinsfile                        # Pipeline Jenkins
 ├── typescript/                        # Bộ test Playwright + TypeScript
 ├── robot/                             # Bộ test Robot Framework
 ├── requirements-robot.txt

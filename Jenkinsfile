@@ -15,6 +15,11 @@ pipeline {
         disableConcurrentBuilds()
     }
 
+    parameters {
+        booleanParam(name: 'USE_DOCKER_PARABANK', defaultValue: true,
+                     description: 'Chạy ParaBank bằng Docker (cổng 8090) thay vì dùng ParaBank công khai hay bị lỗi/giới hạn request')
+    }
+
     environment {
         PYTHONUTF8 = '1'
     }
@@ -32,6 +37,20 @@ pipeline {
                     run("${py} -m pip install --upgrade pip")
                     run("${py} -m pip install -r requirements.txt")
                     run("${py} -m playwright install chromium")
+                }
+            }
+        }
+
+        stage('Start ParaBank (Docker)') {
+            when { expression { params.USE_DOCKER_PARABANK == null || params.USE_DOCKER_PARABANK } }
+            steps {
+                script {
+                    // Cổng 8090 vì Jenkins thường chiếm 8080
+                    def py = isUnix() ? '.venv/bin/python' : '.venv\\Scripts\\python'
+                    run('docker rm -f parabank-jenkins')
+                    run('docker run -d --name parabank-jenkins -p 8090:8080 parasoft/parabank')
+                    env.PARABANK_URL = 'http://localhost:8090/parabank/'
+                    run("${py} scripts/wait_for_parabank.py ${env.PARABANK_URL} 300")
                 }
             }
         }
@@ -83,6 +102,11 @@ pipeline {
 
     post {
         always {
+            script {
+                if (params.USE_DOCKER_PARABANK == null || params.USE_DOCKER_PARABANK) {
+                    try { run('docker rm -f parabank-jenkins') } catch (err) { echo "Không dọn được container: ${err}" }
+                }
+            }
             junit allowEmptyResults: true, testResults: 'results-python-*.xml'
             archiveArtifacts allowEmptyArchive: true, artifacts: 'allure-results/**, robot/results/**, typescript/playwright-report/**, test-results/**'
         }

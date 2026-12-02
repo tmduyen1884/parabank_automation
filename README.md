@@ -1,6 +1,6 @@
-# ParaBank Playwright Automation Framework
+# parabank_automation
 
-![Playwright Automated Tests CI/CD](https://github.com/tmduyen1884/parabank_playwright_python/actions/workflows/playwright.yml/badge.svg)
+![Playwright Automated Tests CI/CD](https://github.com/tmduyen1884/parabank_automation/actions/workflows/playwright.yml/badge.svg)
 
 Framework automation test cho ứng dụng ngân hàng demo [ParaBank](https://parabank.parasoft.com/parabank/index.htm), viết bằng **Playwright** và **Pytest** (Python). Dự án kiểm thử các luồng nghiệp vụ ngân hàng (đăng ký, đăng nhập, mở tài khoản, chuyển tiền, thanh toán hóa đơn, vay vốn) ở cả tầng **UI** và **REST API**, kèm **đối soát dữ liệu UI - API**, **kiểm thử theo mức rủi ro** (risk-based testing), **CI/CD** trên GitHub Actions và báo cáo **Allure**.
 
@@ -21,7 +21,7 @@ Dependency được pin version trong `requirements.txt`.
 
 ## Phạm vi kiểm thử
 
-Tổng cộng **43 test case** (42 pass, 1 xfail do lỗi đã biết của hệ thống). Phân bổ theo mức rủi ro: 15 `critical`, 23 `high`, 5 `medium`.
+Tổng cộng **43 test case** (42 pass, 1 xfail do lỗi nghiệp vụ phát hiện trên hệ thống). Phân bổ theo mức rủi ro: 15 `critical`, 23 `high`, 5 `medium`.
 
 | File | Phạm vi |
 |---|---|
@@ -44,7 +44,7 @@ Tổng cộng **43 test case** (42 pass, 1 xfail do lỗi đã biết của hệ
 ├── api/parabank_api.py                # Client REST (Playwright APIRequestContext), tự thử lại khi gặp HTTP 429
 ├── conftest.py                        # Fixture: test data, user đã đăng ký, session, API client, mobile
 ├── data/test_data.json                # Test data (negative case, số tiền, case vay, thông tin người nhận)
-├── docs/risk_matrix.md                # Ma trận rủi ro và lỗi đã biết
+├── docs/risk_matrix.md                # Ma trận rủi ro và lỗi phát hiện
 ├── pages/                             # Page Object (BasePage + từng trang)
 ├── tests/
 ├── pytest.ini                         # base_url và marker rủi ro
@@ -66,7 +66,7 @@ Cả hai bộ test đã chạy pass trên máy local (Windows).
 
 `Jenkinsfile` (Declarative Pipeline) chạy lần lượt: cài môi trường, test Python (`critical` + `high`, sau đó `medium`), test TypeScript, test Robot Framework; xuất báo cáo JUnit và lưu artifact (Allure, Robot, Playwright report). Hỗ trợ agent Windows và Linux.
 
-> Lưu ý: `Jenkinsfile` được viết theo cú pháp Declarative Pipeline nhưng **chưa được chạy trên một Jenkins server thật**. CI đã kiểm chứng của dự án là GitHub Actions.
+> Đã chạy thành công (toàn bộ giai đoạn đều thành công, các bộ test đều pass) trên Jenkins 2.580.3 cài ở máy cá nhân (Windows), dùng chế độ *Pipeline script from SCM* trỏ vào repo local. Bộ test chạy tuần tự vì ParaBank công khai giới hạn số request.
 
 ## Quyết định thiết kế
 
@@ -78,8 +78,8 @@ Cả hai bộ test đã chạy pass trên máy local (Windows).
 ## Cài đặt
 
 ```bash
-git clone https://github.com/tmduyen1884/parabank_playwright_python.git
-cd parabank_playwright_python
+git clone https://github.com/tmduyen1884/parabank_automation.git
+cd parabank_automation
 
 python -m venv .venv
 # Windows: .venv\Scripts\activate

@@ -35,7 +35,7 @@ class TestTransfer:
 
     @pytest.mark.critical
     @pytest.mark.known_defect
-    @pytest.mark.xfail(reason="Lỗi đã biết của ParaBank: cho chuyển số tiền lớn hơn số dư, số dư thành âm", strict=False)
+    @pytest.mark.xfail(reason="Lỗi phát hiện trên ParaBank: cho chuyển số tiền lớn hơn số dư, số dư thành âm", strict=False)
     def test_transfer_more_than_balance_is_rejected(self, api, accounts):
         """Kỳ vọng nghiệp vụ: không được chuyển vượt số dư. Thực tế hệ thống vẫn chấp nhận."""
         checking, savings = accounts

@@ -23,7 +23,7 @@ Thang điểm: Thấp = 1, Trung bình = 2, Cao = 3. Mức rủi ro = Tác độ
 
 Hai nhóm `critical` và `high` được chạy trước trong CI (`pytest -m "critical or high"`), nên lỗi nặng được báo sớm.
 
-## Lỗi đã biết, được theo dõi bằng test xfail
+## Lỗi phát hiện khi chạy test, được theo dõi bằng test xfail
 
 | Mã | Mô tả | Test |
 |---|---|---|

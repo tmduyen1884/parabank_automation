@@ -12,8 +12,20 @@ jobs:
     name: Run Test Suite on Ubuntu
     timeout-minutes: 30
     runs-on: ubuntu-latest
+    env:
+      # Test chạy với ParaBank tự dựng trong CI, tránh bị Cloudflare của bản công khai chặn IP (Error 1015)
+      PARABANK_URL: http://localhost:8080/parabank/
 
     steps:
+      - name: 0. Start ParaBank (Docker)
+        run: |
+          docker run -d --name parabank -p 8080:8080 parasoft/parabank
+          for i in $(seq 1 60); do
+            if curl -fsS -o /dev/null "${PARABANK_URL}index.htm"; then echo "ParaBank ready after ${i}x5s"; exit 0; fi
+            sleep 5
+          done
+          echo "ParaBank did not start"; docker logs parabank | tail -50; exit 1
+
       # Bước 1: Kéo mã nguồn dự án về máy chủ ảo của GitHub
       - name: 1. Checkout repository
         uses: actions/checkout@v4

@@ -8,7 +8,7 @@ export default defineConfig({
   timeout: 60_000,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: 'https://parabank.parasoft.com/parabank/',
+    baseURL: (process.env.PARABANK_URL ?? 'https://parabank.parasoft.com/parabank/').replace(/\/+$/, '') + '/',
     extraHTTPHeaders: { Accept: 'application/json' },
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',

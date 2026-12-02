@@ -105,7 +105,16 @@ pytest tests/test_register_login.py --headed
 pytest tests/ -v --tracing=retain-on-failure --screenshot=only-on-failure --alluredir=allure-results
 ```
 
-Test gọi tới ParaBank công khai nên cần Internet. Nếu gặp HTTP 429, chờ vài phút rồi chạy lại.
+Mặc định test gọi tới ParaBank công khai nên cần Internet. Nếu gặp HTTP 429, chờ vài phút rồi chạy lại.
+
+Để chạy nhanh và không bị giới hạn request, tự chạy ParaBank bằng Docker rồi trỏ test sang đó (biến `PARABANK_URL` được cả Python, TypeScript và Robot đọc):
+
+```bash
+docker run -d --name parabank -p 8080:8080 parasoft/parabank
+# PowerShell: $env:PARABANK_URL = "http://localhost:8080/parabank/"
+export PARABANK_URL=http://localhost:8080/parabank/
+pytest tests/ -v
+```
 
 ## Allure Report
 
@@ -122,7 +131,8 @@ Workflow: `.github/workflows/playwright.yml`
 
 - **Trigger:** push và pull request vào `main` / `master`, hoặc chạy tay (`workflow_dispatch`)
 - **Runner:** `ubuntu-latest`, Python 3.11, bật cache pip
-- **Các bước:** cài dependency, cài Chromium, chạy nhóm `critical` + `high`, sau đó chạy nhóm `medium`
+- **Môi trường kiểm thử:** job tự chạy ParaBank bằng Docker (`parasoft/parabank`, cổng 8080) và đặt `PARABANK_URL=http://localhost:8080/parabank/`, nên không phụ thuộc ParaBank công khai (bị Cloudflare chặn IP máy chủ CI)
+- **Các bước:** chạy ParaBank, cài dependency, cài Chromium, chạy nhóm `critical` + `high`, nhóm `medium`, sau đó bộ TypeScript và Robot Framework
 - **Artifact (14 ngày):** `allure-results` luôn được upload; trace và screenshot chỉ upload khi có test lỗi
 
 Workflow chỉ upload `allure-results` thô, chưa build hay publish báo cáo HTML.

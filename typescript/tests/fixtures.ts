@@ -5,6 +5,7 @@ export type TestUser = { username: string; password: string; customerId: number 
 type WorkerFixtures = { user: TestUser; accounts: { checking: number; savings: number } };
 
 const PASSWORD = 'Pass@123';
+const BASE_URL = (process.env.PARABANK_URL ?? 'https://parabank.parasoft.com/parabank/').replace(/\/+$/, '') + '/';
 
 async function getJson<T>(request: APIRequestContext, url: string): Promise<T> {
   const response = await request.get(url);
@@ -17,7 +18,7 @@ export const test = base.extend<{}, WorkerFixtures>({
   user: [
     async ({ browser }, use) => {
       const username = `ts${Date.now()}${Math.random().toString(36).slice(2, 7)}`;
-      const context = await browser.newContext({ baseURL: 'https://parabank.parasoft.com/parabank/' });
+      const context = await browser.newContext({ baseURL: BASE_URL });
       const page = await context.newPage();
       await page.goto('register.htm');
       const fields: Record<string, string> = {
@@ -53,7 +54,7 @@ export const test = base.extend<{}, WorkerFixtures>({
   accounts: [
     async ({ playwright, user }, use) => {
       const request = await playwright.request.newContext({
-        baseURL: 'https://parabank.parasoft.com/parabank/',
+        baseURL: BASE_URL,
         extraHTTPHeaders: { Accept: 'application/json' },
       });
       const list = await getJson<{ id: number; type: string }[]>(request, `services/bank/customers/${user.customerId}/accounts`);

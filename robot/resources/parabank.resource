@@ -6,7 +6,7 @@ Library     DateTime
 Library     Collections
 
 *** Variables ***
-${BASE_URL}     https://parabank.parasoft.com/parabank/
+${BASE_URL}     %{PARABANK_URL=https://parabank.parasoft.com/parabank/}
 ${PASSWORD}     Pass@123
 
 *** Keywords ***

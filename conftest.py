@@ -1,4 +1,5 @@
 import json
+import os
 import time
 import uuid
 from pathlib import Path
@@ -11,7 +12,14 @@ from pages.login_page import LoginPage
 from pages.register_page import RegisterPage
 
 PROJECT_ROOT = Path(__file__).parent.resolve()
-BASE_URL = "https://parabank.parasoft.com/parabank/"
+# Mặc định chạy với ParaBank công khai; đặt PARABANK_URL để trỏ sang bản tự chạy (vd. Docker trong CI)
+BASE_URL = os.environ.get("PARABANK_URL", "https://parabank.parasoft.com/parabank/").rstrip("/") + "/"
+
+
+@pytest.fixture(scope="session")
+def base_url():
+    """Ghi đè base_url của pytest-playwright để fixture `page` mặc định cũng theo PARABANK_URL."""
+    return BASE_URL
 
 
 @pytest.fixture(scope="session")

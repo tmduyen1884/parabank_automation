@@ -20,8 +20,12 @@ jobs:
       - name: 0. Start ParaBank (Docker)
         run: |
           docker run -d --name parabank -p 8080:8080 parasoft/parabank
+          # Sẵn sàng = trang chủ lên VÀ API đọc được dữ liệu mẫu (CSDL đã khởi tạo), tránh chạy test quá sớm
           for i in $(seq 1 60); do
-            if curl -fsS -o /dev/null "${PARABANK_URL}index.htm"; then echo "ParaBank ready after ${i}x5s"; exit 0; fi
+            if curl -fsS -o /dev/null "${PARABANK_URL}index.htm" \
+               && curl -fsS -o /dev/null -H "Accept: application/json" "${PARABANK_URL}services/bank/login/john/demo"; then
+              echo "ParaBank ready after ${i}x5s"; sleep 10; exit 0
+            fi
             sleep 5
           done
           echo "ParaBank did not start"; docker logs parabank | tail -50; exit 1
@@ -73,6 +77,11 @@ jobs:
           .venv-robot/bin/pip install -r requirements-robot.txt
           .venv-robot/bin/rfbrowser init chromium
           .venv-robot/bin/robot --outputdir robot/results robot/tests
+
+      # Khi lỗi: in log của ParaBank để biết lỗi nằm ở ứng dụng hay ở test
+      - name: 5e. Show ParaBank container logs
+        if: failure()
+        run: docker logs parabank 2>&1 | tail -150
 
       # Bước 6: Đẩy thư mục kết quả Allure lên mục Artifacts trên GitHub (luôn chạy kể cả test fail)
       - name: 6. Upload Allure Results Artifact

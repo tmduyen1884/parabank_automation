@@ -20,9 +20,10 @@ jobs:
       - name: 0. Start ParaBank (Docker)
         run: |
           docker run -d --name parabank -p 8080:8080 parasoft/parabank
+          # index.htm chuyển hướng (302) sang initializeDB.htm để tạo dữ liệu mẫu, nên phải đi theo chuyển hướng (-L).
           # Sẵn sàng = trang chủ lên VÀ API đọc được dữ liệu mẫu (CSDL đã khởi tạo), tránh chạy test quá sớm
           for i in $(seq 1 60); do
-            if curl -fsS -o /dev/null "${PARABANK_URL}index.htm" \
+            if curl -fsSL -o /dev/null "${PARABANK_URL}index.htm" \
                && curl -fsS -o /dev/null -H "Accept: application/json" "${PARABANK_URL}services/bank/login/john/demo"; then
               echo "ParaBank ready after ${i}x5s"; sleep 10; exit 0
             fi
